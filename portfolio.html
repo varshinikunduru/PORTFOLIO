@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Varshini | Full Stack Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #16161f;
+      --border: #2a2a3a;
+      --accent: #b8f565;
+      --accent2: #7c6aff;
+      --text: #e8e8f0;
+      --muted: #888899;
+      --font-display: 'Playfair Display', serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.4;
+    }
+
+    
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+   
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+    .blob1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(124,106,255,0.15) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      animation: float 8s ease-in-out infinite;
+    }
+    .blob2 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(184,245,101,0.08) 0%, transparent 70%);
+      bottom: 50px; left: 200px;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s forwards 0.2s;
+    }
+    .hero-tag::before { content: '// '; opacity: 0.5; }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 1.0;
+      font-weight: 700;
+      opacity: 0;
+      animation: fadeUp 0.8s forwards 0.4s;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeUp 0.8s forwards 0.6s;
+    }
+    .hero-desc {
+      max-width: 520px;
+      margin-top: 2rem;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #aaaabc;
+      opacity: 0;
+      animation: fadeUp 0.8s forwards 0.8s;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; margin-top: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s forwards 1s;
+    }
+    .btn {
+      padding: 0.85rem 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0f;
+      font-weight: 500;
+    }
+    .btn-primary:hover {
+      background: #d0ff85;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(184,245,101,0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 4rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.75rem;
+      opacity: 0;
+      animation: fadeUp 0.8s forwards 1.2s;
+    }
+    .scroll-line {
+      width: 40px; height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    
+    section {
+      padding: 6rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-label::before { content: '01 — '; opacity: 0.5; }
+    .s2::before { content: '02 — '; }
+    .s3::before { content: '03 — '; }
+    .s4::before { content: '04 — '; }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 3rem;
+      line-height: 1.1;
+    }
+
+    
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #aaaabc;
+      margin-bottom: 1.2rem;
+    }
+    .about-text strong { color: var(--accent); font-weight: 500; }
+
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--accent);
+    }
+    .stat-card:hover {
+      border-color: var(--accent2);
+      transform: translateX(4px);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--accent);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+    .skill-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      text-align: center;
+      transition: all 0.25s;
+      cursor: default;
+    }
+    .skill-chip:hover {
+      border-color: var(--accent);
+      background: rgba(184,245,101,0.05);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(184,245,101,0.1);
+    }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .skill-name {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .skill-chip:hover .skill-name { color: var(--accent); }
+
+    
+    .cert-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(124,106,255,0.1);
+      border: 1px solid rgba(124,106,255,0.3);
+      border-radius: 20px;
+      padding: 0.5rem 1.2rem;
+      margin-top: 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #b0a8ff;
+      letter-spacing: 0.05em;
+    }
+    .cert-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #7c6aff;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(184,245,101,0.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    }
+    .project-card:hover::after { opacity: 1; }
+
+    .project-number {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      opacity: 0.6;
+      margin-bottom: 1rem;
+    }
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .project-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .project-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.3rem 0.7rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .wip-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #ffb347;
+      border: 1px solid rgba(255,179,71,0.3);
+      background: rgba(255,179,71,0.07);
+      border-radius: 3px;
+      padding: 0.3rem 0.7rem;
+    }
+    .wip-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #ffb347;
+      animation: pulse 1.5s infinite;
+    }
+
+    
+    .edu-timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .edu-timeline::before {
+      content: '';
+      position: absolute; top: 8px; bottom: 8px; left: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+    .edu-item {
+      position: relative;
+      padding-bottom: 3rem;
+    }
+    .edu-item::before {
+      content: '';
+      position: absolute; left: -2.35rem; top: 8px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(184,245,101,0.2);
+    }
+    .edu-year {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .edu-degree {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .edu-school {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .edu-grade {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent2);
+      border: 1px solid rgba(124,106,255,0.3);
+      background: rgba(124,106,255,0.08);
+      padding: 0.25rem 0.7rem;
+      border-radius: 3px;
+      letter-spacing: 0.05em;
+    }
+
+   
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .contact-text p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #aaaabc;
+      margin-bottom: 2rem;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 1rem 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 0.25s;
+      letter-spacing: 0.03em;
+    }
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateX(6px);
+    }
+    .contact-icon { font-size: 1.1rem; }
+
+    .contact-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      font-style: italic;
+    }
+    .contact-quote span { color: var(--accent); }
+
+   
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-text {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .footer-accent { color: var(--accent); }
+
+    
+    .section-divider {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 0 4rem;
+    }
+
+    
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .hero-scroll { left: 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+      .section-divider { margin: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <nav>
+    <div class="nav-logo">KVK Varshini</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  
+  <div class="hero">
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+    <p class="hero-tag">Full Stack Developer · 2nd Year BTech</p>
+    <h1>Kunduru Venkata<br/><em>Kasi Varshini</em></h1>
+    <p class="hero-subtitle">React · Node.js · SQL · DSA · Figma</p>
+    <p class="hero-desc">
+      A passionate developer building real-world solutions — from smart parking systems to lost & found platforms. Blending clean code with thoughtful design.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-scroll">
+      <span class="scroll-line"></span>
+      
+    </div>
+  </div>
+
+  <hr class="section-divider"/>
+
+  
+  <section id="about">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Building the web,<br/>one commit at a time.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm <strong>Varshini</strong>, a 2nd-year B.Tech student at Vignan University, Guntur — driven by a love for building things that actually work and matter. I started with the fundamentals: HTML, CSS, and JavaScript, and have since moved into full-stack territory with <strong>React</strong> and <strong>Node.js</strong>.
+        </p>
+        <p>
+          Beyond the frontend, I'm strong in <strong>Data Structures & Algorithms</strong> (certified!) and enjoy the logic behind problem-solving as much as the craft of building interfaces. I also work with <strong>SQL</strong> for database design and <strong>Figma</strong> for prototyping ideas before code.
+        </p>
+        <p>
+          Currently, I'm channeling my skills into two real-world projects: a <strong>Parking Spot Finder</strong> and a <strong>Lost & Found</strong> platform — both designed to solve everyday campus and community problems.
+        </p>
+        <div class="cert-badge">
+          <span class="cert-dot"></span>
+          Certified in Data Structures & Algorithms
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Active Projects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Technologies Learned</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">7.8</div>
+          <div class="stat-label">B.Tech CGPA (Ongoing)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">87%</div>
+          <div class="stat-label">Intermediate Score</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+  
+  <section id="skills">
+    <p class="section-label s2">Skills</p>
+    <h2 class="section-title">My tech toolkit.</h2>
+    <div class="skills-grid">
+      <div class="skill-chip">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">HTML</div>
+      </div>
+      <div class="skill-chip">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">CSS</div>
+      </div>
+      <div class="skill-chip">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">JavaScript</div>
+      </div>
+      <div class="skill-chip">
+        <div class="skill-icon">⚛️</div>
+        <div class="skill-name">React</div>
+      </div>
+      <div class="skill-chip">
+        <div class="skill-icon">🟢</div>
+        <div class="skill-name">Node.js</div>
+      </div>
+      <div class="skill-chip">
+        <div class="skill-icon">☕</div>
+        <div class="skill-name">Java</div>
+      </div>
+      <div class="skill-chip">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">SQL</div>
+      </div>
+      <div class="skill-chip">
+        <div class="skill-icon">🧠</div>
+        <div class="skill-name">DSA</div>
+      </div>
+      <div class="skill-chip">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-name">Figma</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+  
+  <section id="projects">
+    <p class="section-label s3">Projects</p>
+    <h2 class="section-title">Things I've built.</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-number">PROJECT — 01</div>
+        <div class="project-title">Parking Spot Finder</div>
+        <p class="project-desc">
+          A web application to help users find available parking spots in real-time. Built to solve the daily hassle of locating parking in busy areas — with an intuitive, fast interface.
+        </p>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">SQL</span>
+          <span class="wip-badge"><span class="wip-dot"></span>In Progress</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">PROJECT — 02</div>
+        <div class="project-title">Lost & Found Platform</div>
+        <p class="project-desc">
+          A community platform where users can report lost items or post found ones. Aims to reconnect people with their belongings through a clean, searchable interface.
+        </p>
+        <div class="project-tags">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">SQL</span>
+          <span class="wip-badge"><span class="wip-dot"></span>In Progress</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+
+  <section id="education">
+    <p class="section-label s4">Education</p>
+    <h2 class="section-title">My academic journey.</h2>
+    <div class="edu-timeline">
+
+      <div class="edu-item">
+        <div class="edu-year">2023 – Present</div>
+        <div class="edu-degree">B.Tech — Computer Science</div>
+        <div class="edu-school">Vignan University, Guntur</div>
+        <span class="edu-grade">CGPA: 7.8 (Ongoing)</span>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-year">Intermediate</div>
+        <div class="edu-degree">MPC — Science Stream</div>
+        <div class="edu-school">Sadhana Junior College, Markapur</div>
+        <span class="edu-grade">87%</span>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-year">10th Grade</div>
+        <div class="edu-degree">Secondary School Certificate</div>
+        <div class="edu-school">Girls High School, Markapur</div>
+        <span class="edu-grade">82%</span>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+  
+  <section id="contact">
+    <p class="section-label">Contact:8074780988</p>
+    <div class="contact-wrapper">
+      <div>
+        <div class="contact-quote">
+          Let's build<br/><span>something</span><br/>together.
+        </div>
+      </div>
+      <div>
+        <div class="contact-text">
+          <p>I'm always open to connecting — whether it's a project collaboration, an internship, or just a chat about tech.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:varshinikunduru14@email.com" class="contact-link">
+            <span class="contact-icon">✉️</span>
+            varshinikunduru14@email.com
+          </a>
+          <a href="https://github.com/" target="_blank" class="contact-link">
+            <span class="contact-icon">🐙</span>
+            github.com/varshini
+          </a>
+          <a href="www.linkedin.com/in/varshini-kunduru" target="_blank" class="contact-link">
+            <span class="contact-icon">💼</span>
+            linkedin.com/in/varshini
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer>
+    <p class="footer-text">© 2026 <span class="footer-accent">Kunduru Venkata Kasi Varshini</span></p>
+    <p class="footer-text">Designed & Built with 💚 · Vignan University, Guntur</p>
+  </footer>
+
+</body>
+</html>
